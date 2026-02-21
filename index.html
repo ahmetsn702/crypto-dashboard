@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoTracker Pro - Canlı Kripto & Döviz Paneli</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">CryptoTracker<span class="pro">Pro</span></span>
+            </div>
+        </div>
+        <div class="header-right">
+            <!-- Currency Toggle -->
+            <div class="currency-toggle">
+                <button class="toggle-btn active" data-currency="usd">$ USD</button>
+                <button class="toggle-btn" data-currency="try">₺ TRY</button>
+            </div>
+            <!-- Theme Toggle -->
+            <button class="theme-toggle" id="themeToggle" title="Tema Değiştir">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <div class="last-update">
+                <span class="pulse"></span>
+                <span id="lastUpdate">Güncelleniyor...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">Toplam Piyasa Değeri</span>
+                <span class="stat-value" id="totalMarketCap">-</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">24s Hacim</span>
+                <span class="stat-value" id="totalVolume">-</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">BTC Dominansı</span>
+                <span class="stat-value" id="btcDominance">-</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">USD/TRY</span>
+                <span class="stat-value" id="usdTry">-</span>
+            </div>
+        </div>
+
+        <!-- Favorites Section -->
+        <section class="section favorites-section" id="favoritesSection" style="display:none;">
+            <h2 class="section-title">
+                <span class="section-icon">⭐</span>
+                Favorilerim
+            </h2>
+            <div class="crypto-grid" id="favoritesGrid"></div>
+        </section>
+
+        <!-- Crypto Cards -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">₿</span>
+                Kripto Paralar
+                <span class="section-hint">(Favori eklemek için ⭐ tıkla)</span>
+            </h2>
+            <div class="crypto-grid" id="cryptoGrid"></div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">📊</span>
+                7 Günlük Fiyat Grafiği
+            </h2>
+            <div class="chart-controls">
+                <button class="chart-btn active" data-coin="bitcoin">Bitcoin</button>
+                <button class="chart-btn" data-coin="ethereum">Ethereum</button>
+                <button class="chart-btn" data-coin="solana">Solana</button>
+                <button class="chart-btn" data-coin="binancecoin">BNB</button>
+            </div>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Forex Section -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">💱</span>
+                Döviz Kurları
+            </h2>
+            <div class="forex-grid" id="forexGrid"></div>
+        </section>
+
+        <!-- Converter -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🔄</span>
+                Hızlı Dönüştürücü
+            </h2>
+            <div class="converter">
+                <div class="converter-input">
+                    <input type="number" id="convertAmount" value="1" min="0" step="0.01">
+                    <select id="convertFrom">
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="TRY">TRY</option>
+                        <option value="BTC">BTC</option>
+                        <option value="ETH">ETH</option>
+                    </select>
+                </div>
+                <div class="converter-arrow">→</div>
+                <div class="converter-result">
+                    <span id="convertResult">-</span>
+                    <select id="convertTo">
+                        <option value="TRY">TRY</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Price Alert -->
+        <section class="section">
+            <h2 class="section-title">
+                <span class="section-icon">🔔</span>
+                Fiyat Alarmı
+            </h2>
+            <div class="alert-container">
+                <div class="alert-form">
+                    <select id="alertCoin">
+                        <option value="bitcoin">Bitcoin</option>
+                        <option value="ethereum">Ethereum</option>
+                        <option value="solana">Solana</option>
+                        <option value="binancecoin">BNB</option>
+                        <option value="ripple">XRP</option>
+                    </select>
+                    <select id="alertDirection">
+                        <option value="above">Üzerine çıkarsa</option>
+                        <option value="below">Altına düşerse</option>
+                    </select>
+                    <input type="number" id="alertPrice" placeholder="Fiyat ($)">
+                    <button class="alert-add-btn" onclick="addAlert()">Alarm Ekle</button>
+                </div>
+                <div class="alert-list" id="alertList"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alert Notification -->
+    <div class="alert-notification" id="alertNotification" style="display:none;">
+        <span class="alert-notification-icon">🔔</span>
+        <span id="alertNotificationText"></span>
+        <button onclick="dismissAlert()">✕</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>CryptoTracker Pro &copy; 2025 | Veriler: CoinGecko & ExchangeRate API | Canlı güncelleme: 30 saniye</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
